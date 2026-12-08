@@ -8,7 +8,7 @@ $username = 'root';
 $password = '';
 
 // 2. Montar o DSN numa variável $dsn
-$dsn = "mysql:host=$host;dbname=$dbname";
+$dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
 
 // 3. Criar a ligação: guardar um novo objeto PDO na variável $pdo
 //    (com o DSN, o utilizador, a password e as opções)
