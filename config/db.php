@@ -15,6 +15,7 @@ $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
 try {
     $pdo = new PDO($dsn, $username, $password);
     // Definir o modo de erro do PDO para exceção
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
     // Em caso de erro, mostrar a mensagem de erro
