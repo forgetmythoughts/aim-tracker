@@ -1,3 +1,35 @@
+<?php
+    require_once __DIR__ . '/config/db.php';
+    $errors = [];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') 
+    {
+        $date = $_POST['session_date'];
+        $scenario_id = $_POST['scenario_id'];
+        $score = $_POST['score'];
+        $accuracy = $_POST['accuracy'];
+
+        var_dump($date, $scenario_id, $score, $accuracy);
+        if($scenario_id < 1 || $scenario_id > 3) {
+            $errors[] = "Cenário inválido.";
+        }
+        $d = DateTime::createFromFormat('Y-m-d', $date);
+
+        if (!$d || $d->format('Y-m-d') != $date) {
+            $errors[] = "Data inválida.";
+        }
+        if (!is_numeric($score) || $score < 0) {
+            $errors[] = 'O score tem de ser um número positivo.';
+        }
+        if ($accuracy !== '') {
+            if (!is_numeric($accuracy) || $accuracy < 0 || $accuracy > 100) {
+                $errors[] = 'A accuracy tem de ser um número entre 0 e 100.';
+            }
+        }
+        
+    }
+
+?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -6,7 +38,9 @@
 </head>
 <body>
     <h1>Registar score</h1>
-
+        <?php foreach ($errors as $error): ?>
+            <p style="color: red;"><?= $error ?></p>
+        <?php endforeach; ?>
     <form method="post">
         <p>
             <!-- 1. Data (input do tipo date, name="session_date") -->
